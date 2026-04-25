@@ -1,0 +1,13 @@
+<section class="suggestions-list-page">
+  <h2>Suggestions</h2>
+
+  <div class="suggestions-list">
+    @for (suggestion of suggestions; track trackBySuggestionId($index, suggestion)) {
+      <article class="suggestion-card">
+        <h3>{{ suggestion.title }}</h3>
+        <p>{{ suggestion.category }}</p>
+        <a [routerLink]="['/suggestions', suggestion.id]">Details</a>
+      </article>
+    }
+  </div>
+</section>

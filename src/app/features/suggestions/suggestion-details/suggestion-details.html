@@ -1,0 +1,18 @@
+<section class="suggestion-details-page">
+  @if (suggestion) {
+    <article class="details-card">
+      <h2>{{ suggestion.title }}</h2>
+      <p><strong>Catégorie :</strong> {{ suggestion.category }}</p>
+      <p><strong>Description :</strong> {{ suggestion.description }}</p>
+      <p><strong>Date :</strong> {{ suggestion.date | date:'dd/MM/yyyy' }}</p>
+      <p><strong>Statut :</strong> {{ suggestion.status }}</p>
+      <p><strong>Likes :</strong> {{ suggestion.nbLikes }}</p>
+      <a routerLink="/suggestions">Back to list</a>
+    </article>
+  } @else {
+    <article class="details-card">
+      <h2>Suggestion introuvable</h2>
+      <a routerLink="/suggestions">Back to list</a>
+    </article>
+  }
+</section>

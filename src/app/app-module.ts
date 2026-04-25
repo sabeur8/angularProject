@@ -6,14 +6,18 @@ import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { FooterComponent } from './core/footer/footer';
 import { HeaderComponent } from './core/header/header';
+import { HomeComponent } from './core/home/home';
 import { ListSuggestionComponent } from './core/list-suggestion/list-suggestion';
+import { NotfoundComponent } from './core/notfound/notfound';
 
 @NgModule({
   declarations: [
     App,
     HeaderComponent,
     FooterComponent,
-    ListSuggestionComponent
+    HomeComponent,
+    ListSuggestionComponent,
+    NotfoundComponent
   ],
   imports: [
     BrowserModule,

@@ -4,5 +4,9 @@
       <h1>Boîte à suggestions</h1>
       <p>Consultez, recherchez et enregistrez les meilleures idées.</p>
     </div>
+    <nav class="header__nav">
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/listSuggestion" routerLinkActive="active">Suggestions</a>
+    </nav>
   </div>
 </header>
