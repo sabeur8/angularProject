@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 
-import { SuggestionDataService } from '../../../services/suggestion-data.service';
 import { Suggestion } from '../../../models/suggestion';
+import { SuggestionService } from '../../../services/suggestion.service';
 
 @Component({
   selector: 'app-suggestions-list',
@@ -9,12 +9,28 @@ import { Suggestion } from '../../../models/suggestion';
   styleUrls: ['./suggestions-list.css'],
   standalone: false,
 })
-export class SuggestionsListComponent {
-  private readonly suggestionDataService = inject(SuggestionDataService);
+export class SuggestionsListComponent implements OnInit {
+  private readonly suggestionService = inject(SuggestionService);
 
-  suggestions: Suggestion[] = this.suggestionDataService.getSuggestions();
+  suggestions: Suggestion[] = [];
+
+  ngOnInit(): void {
+    this.loadSuggestions();
+  }
+
+  deleteSuggestion(id: number): void {
+    this.suggestionService.deleteSuggestion(id).subscribe(() => {
+      this.suggestions = this.suggestions.filter((suggestion) => suggestion.id !== id);
+    });
+  }
 
   trackBySuggestionId(index: number, suggestion: Suggestion): number {
     return suggestion.id;
+  }
+
+  private loadSuggestions(): void {
+    this.suggestionService.getSuggestions().subscribe((suggestions) => {
+      this.suggestions = suggestions;
+    });
   }
 }

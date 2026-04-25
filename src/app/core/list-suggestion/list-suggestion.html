@@ -41,6 +41,7 @@
                   {{ isFavorite(suggestion) ? 'Déjà en favori' : 'Ajouter aux favoris' }}
                 </button>
                 <a class="details-link" [routerLink]="['/suggestions', suggestion.id]">Details</a>
+                <button type="button" class="danger" (click)="deleteSuggestion(suggestion.id)">Supprimer</button>
               </div>
             }
           </article>

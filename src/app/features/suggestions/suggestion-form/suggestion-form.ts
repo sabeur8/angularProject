@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { NgForm } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
 
-import { SuggestionDataService } from '../../../services/suggestion-data.service';
+import { SuggestionService } from '../../../services/suggestion.service';
 
 @Component({
   selector: 'app-suggestion-form',
@@ -10,12 +11,17 @@ import { SuggestionDataService } from '../../../services/suggestion-data.service
   styleUrl: './suggestion-form.css',
   standalone: false,
 })
-export class SuggestionFormComponent {
-  private readonly suggestionDataService = inject(SuggestionDataService);
+export class SuggestionFormComponent implements OnInit {
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly suggestionService = inject(SuggestionService);
   private readonly router = inject(Router);
 
   readonly statusValue = 'en_attente';
   readonly statusLabel = 'en attente';
+
+  suggestionId?: number;
+
+  isEditMode = false;
 
   categories: string[] = [
     'Infrastructure et bâtiments',
@@ -38,22 +44,58 @@ export class SuggestionFormComponent {
     status: this.statusLabel,
   };
 
+  ngOnInit(): void {
+    const id = Number(this.activatedRoute.snapshot.paramMap.get('id'));
+
+    if (!Number.isNaN(id) && id > 0) {
+      this.suggestionId = id;
+      this.isEditMode = true;
+
+      this.suggestionService.getSuggestionById(id).subscribe((suggestion) => {
+        this.formModel = {
+          title: suggestion.title,
+          description: suggestion.description,
+          category: suggestion.category,
+          date: this.formatDate(new Date(suggestion.date)),
+          status: suggestion.status === 'en_attente' ? this.statusLabel : suggestion.status,
+        };
+      });
+    }
+  }
+
   submitSuggestion(form: NgForm): void {
     if (form.invalid) {
       form.control.markAllAsTouched();
       return;
     }
 
-    this.suggestionDataService.addSuggestion({
+    const payload = {
       title: this.formModel.title.trim(),
       description: this.formModel.description.trim(),
       category: this.formModel.category,
       date: new Date(),
       status: this.statusValue,
       nbLikes: 0,
-    });
+    };
 
-    this.router.navigate(['/suggestions']);
+    if (this.isEditMode && this.suggestionId) {
+      this.suggestionService.getSuggestionById(this.suggestionId).subscribe((currentSuggestion) => {
+        this.suggestionService.updateSuggestion(this.suggestionId!, {
+          ...payload,
+          date: new Date(currentSuggestion.date),
+          status: currentSuggestion.status,
+          nbLikes: currentSuggestion.nbLikes,
+        }).subscribe(() => {
+          this.router.navigate(['/suggestions'], { replaceUrl: true });
+        });
+      });
+
+      return;
+    }
+
+    this.suggestionService.addSuggestion(payload).subscribe(() => {
+      this.router.navigate(['/suggestions'], { replaceUrl: true });
+    });
   }
 
   private formatDate(date: Date): string {

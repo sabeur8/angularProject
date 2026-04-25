@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 
 import { Suggestion } from '../../models/suggestion';
-import { SuggestionDataService } from '../../services/suggestion-data.service';
+import { SuggestionService } from '../../services/suggestion.service';
 
 @Component({
   selector: 'app-list-suggestion',
@@ -9,14 +9,18 @@ import { SuggestionDataService } from '../../services/suggestion-data.service';
   styleUrl: './list-suggestion.css',
   standalone: false,
 })
-export class ListSuggestionComponent {
-  private readonly suggestionDataService = inject(SuggestionDataService);
+export class ListSuggestionComponent implements OnInit {
+  private readonly suggestionService = inject(SuggestionService);
 
   searchTerm = '';
 
-  suggestions: Suggestion[] = this.suggestionDataService.getSuggestions();
+  suggestions: Suggestion[] = [];
 
   favorites: Suggestion[] = [];
+
+  ngOnInit(): void {
+    this.loadSuggestions();
+  }
 
   get filteredSuggestions(): Suggestion[] {
     const term = this.searchTerm.trim().toLowerCase();
@@ -36,7 +40,18 @@ export class ListSuggestionComponent {
       return;
     }
 
-    suggestion.nbLikes += 1;
+    this.suggestionService.updateSuggestionLikes(suggestion).subscribe((updatedSuggestion) => {
+      this.suggestions = this.suggestions.map((item) =>
+        item.id === updatedSuggestion.id ? updatedSuggestion : item
+      );
+    });
+  }
+
+  deleteSuggestion(id: number): void {
+    this.suggestionService.deleteSuggestion(id).subscribe(() => {
+      this.suggestions = this.suggestions.filter((suggestion) => suggestion.id !== id);
+      this.favorites = this.favorites.filter((favorite) => favorite.id !== id);
+    });
   }
 
   addToFavorites(suggestion: Suggestion): void {
@@ -57,5 +72,11 @@ export class ListSuggestionComponent {
 
   trackBySuggestionId(index: number, suggestion: Suggestion): number {
     return suggestion.id;
+  }
+
+  private loadSuggestions(): void {
+    this.suggestionService.getSuggestions().subscribe((suggestions) => {
+      this.suggestions = suggestions;
+    });
   }
 }

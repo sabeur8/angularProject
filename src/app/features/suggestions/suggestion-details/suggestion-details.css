@@ -15,6 +15,12 @@
   margin-top: 0;
 }
 
+.details-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
 .details-card a {
   display: inline-block;
   margin-top: 1rem;

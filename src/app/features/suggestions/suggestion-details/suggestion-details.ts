@@ -1,8 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { Suggestion } from '../../../models/suggestion';
-import { SuggestionDataService } from '../../../services/suggestion-data.service';
+import { SuggestionService } from '../../../services/suggestion.service';
 
 @Component({
   selector: 'app-suggestion-details',
@@ -10,14 +10,19 @@ import { SuggestionDataService } from '../../../services/suggestion-data.service
   styleUrls: ['./suggestion-details.css'],
   standalone: false,
 })
-export class SuggestionDetailsComponent {
+export class SuggestionDetailsComponent implements OnInit {
   private readonly activatedRoute = inject(ActivatedRoute);
-  private readonly suggestionDataService = inject(SuggestionDataService);
+  private readonly suggestionService = inject(SuggestionService);
+
+  suggestionId?: number;
 
   suggestion?: Suggestion;
 
-  constructor() {
+  ngOnInit(): void {
     const id = Number(this.activatedRoute.snapshot.paramMap.get('id'));
-    this.suggestion = this.suggestionDataService.getSuggestionById(id);
+    this.suggestionId = id;
+    this.suggestionService.getSuggestionById(id).subscribe((suggestion) => {
+      this.suggestion = suggestion;
+    });
   }
 }

@@ -1,6 +1,6 @@
 <section class="suggestion-form-page">
   <div class="suggestion-form-card">
-    <h2>Ajouter une suggestion</h2>
+    <h2>{{ isEditMode ? 'Modifier une suggestion' : 'Ajouter une suggestion' }}</h2>
 
     <form #suggestionForm="ngForm" (ngSubmit)="submitSuggestion(suggestionForm)" novalidate>
       <div class="form-group">
@@ -86,7 +86,7 @@
         <input id="status" type="text" name="status" [ngModel]="statusLabel" readonly />
       </div>
 
-      <button type="submit" [disabled]="suggestionForm.invalid">Soumettre</button>
+      <button type="submit" [disabled]="suggestionForm.invalid">{{ isEditMode ? 'Save' : 'Soumettre' }}</button>
     </form>
   </div>
 </section>

@@ -9,7 +9,10 @@
       <article class="suggestion-card">
         <h3>{{ suggestion.title }}</h3>
         <p>{{ suggestion.category }}</p>
-        <a [routerLink]="['/suggestions', suggestion.id]">Details</a>
+        <div class="suggestion-card__actions">
+          <a [routerLink]="['/suggestions', suggestion.id]">Details</a>
+          <button type="button" (click)="deleteSuggestion(suggestion.id)">Supprimer</button>
+        </div>
       </article>
     }
   </div>

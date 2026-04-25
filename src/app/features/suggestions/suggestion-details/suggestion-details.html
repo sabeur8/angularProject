@@ -7,7 +7,10 @@
       <p><strong>Date :</strong> {{ suggestion.date | date:'dd/MM/yyyy' }}</p>
       <p><strong>Statut :</strong> {{ suggestion.status }}</p>
       <p><strong>Likes :</strong> {{ suggestion.nbLikes }}</p>
-      <a routerLink="/suggestions">Back to list</a>
+      <div class="details-actions">
+        <a routerLink="/suggestions">Back to list</a>
+        <a [routerLink]="['/suggestions/edit', suggestionId]">Update</a>
+      </div>
     </article>
   } @else {
     <article class="details-card">
