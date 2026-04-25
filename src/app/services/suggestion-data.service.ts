@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 
 import { Suggestion } from '../models/suggestion';
 
+type NewSuggestionInput = Omit<Suggestion, 'id'>;
+
 @Injectable({
   providedIn: 'root',
 })
@@ -51,5 +53,20 @@ export class SuggestionDataService {
 
   getSuggestionById(id: number): Suggestion | undefined {
     return this.suggestions.find((suggestion) => suggestion.id === id);
+  }
+
+  addSuggestion(suggestion: NewSuggestionInput): Suggestion {
+    const nextId = this.suggestions.length > 0
+      ? Math.max(...this.suggestions.map((item) => item.id)) + 1
+      : 1;
+
+    const newSuggestion: Suggestion = {
+      id: nextId,
+      ...suggestion,
+    };
+
+    this.suggestions.push(newSuggestion);
+
+    return newSuggestion;
   }
 }

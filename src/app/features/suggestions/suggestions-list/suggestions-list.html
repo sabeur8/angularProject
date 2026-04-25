@@ -1,5 +1,8 @@
 <section class="suggestions-list-page">
-  <h2>Suggestions</h2>
+  <div class="suggestions-list-page__header">
+    <h2>Suggestions</h2>
+    <a class="add-link" routerLink="/suggestions/new">Ajouter suggestion</a>
+  </div>
 
   <div class="suggestions-list">
     @for (suggestion of suggestions; track trackBySuggestionId($index, suggestion)) {

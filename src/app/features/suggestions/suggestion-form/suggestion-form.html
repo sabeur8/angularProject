@@ -1,0 +1,92 @@
+<section class="suggestion-form-page">
+  <div class="suggestion-form-card">
+    <h2>Ajouter une suggestion</h2>
+
+    <form #suggestionForm="ngForm" (ngSubmit)="submitSuggestion(suggestionForm)" novalidate>
+      <div class="form-group">
+        <label for="title">Titre :</label>
+        <input
+          id="title"
+          type="text"
+          name="title"
+          [(ngModel)]="formModel.title"
+          #title="ngModel"
+          required
+          minlength="5"
+          pattern="^[A-Z][a-zA-Z]*$"
+        />
+        @if (title.invalid && (title.touched || suggestionForm.submitted)) {
+          <div class="error-list">
+            @if (title.errors?.['required']) {
+              <small>Le titre est obligatoire.</small>
+            }
+            @if (title.errors?.['minlength']) {
+              <small>Le titre doit contenir au minimum 5 caractères.</small>
+            }
+            @if (title.errors?.['pattern']) {
+              <small>Le titre doit commencer par une majuscule et ne contenir que des lettres.</small>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description :</label>
+        <textarea
+          id="description"
+          name="description"
+          [(ngModel)]="formModel.description"
+          #description="ngModel"
+          required
+          minlength="30"
+          rows="5"
+        ></textarea>
+        @if (description.invalid && (description.touched || suggestionForm.submitted)) {
+          <div class="error-list">
+            @if (description.errors?.['required']) {
+              <small>La description est obligatoire.</small>
+            }
+            @if (description.errors?.['minlength']) {
+              <small>La description doit contenir au minimum 30 caractères.</small>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="category">Catégorie :</label>
+        <select
+          id="category"
+          name="category"
+          [(ngModel)]="formModel.category"
+          #category="ngModel"
+          required
+        >
+          <option value="">-- Sélectionnez une catégorie --</option>
+          @for (item of categories; track item) {
+            <option [value]="item">{{ item }}</option>
+          }
+        </select>
+        @if (category.invalid && (category.touched || suggestionForm.submitted)) {
+          <div class="error-list">
+            @if (category.errors?.['required']) {
+              <small>La catégorie est obligatoire.</small>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="date">Date :</label>
+        <input id="date" type="text" name="date" [(ngModel)]="formModel.date" readonly />
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status :</label>
+        <input id="status" type="text" name="status" [ngModel]="statusLabel" readonly />
+      </div>
+
+      <button type="submit" [disabled]="suggestionForm.invalid">Soumettre</button>
+    </form>
+  </div>
+</section>
