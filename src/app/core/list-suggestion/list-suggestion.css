@@ -1,0 +1,157 @@
+.suggestions-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.search-card,
+.suggestion-card,
+.favorites-column {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.search-card {
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-card label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: #1e293b;
+}
+
+.search-card input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.suggestions-column h2,
+.favorites-column h2 {
+  margin-top: 0;
+  color: #0f172a;
+}
+
+.suggestions-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.suggestion-card {
+  padding: 1.25rem;
+}
+
+.suggestion-card__header,
+.suggestion-card__meta,
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.suggestion-card__header {
+  align-items: flex-start;
+}
+
+.suggestion-card__header h3,
+.favorite-item h3 {
+  margin: 0;
+  color: #0f172a;
+}
+
+.category,
+.favorite-item p,
+.description,
+.suggestion-card__meta,
+.empty-state {
+  color: #475569;
+}
+
+.description {
+  margin: 1rem 0;
+  line-height: 1.6;
+}
+
+.status {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status.accepted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status.refused {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.actions {
+  justify-content: flex-start;
+  margin-top: 1rem;
+}
+
+.actions button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.actions button.secondary {
+  background: #7c3aed;
+}
+
+.actions button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.favorites-column {
+  padding: 1.25rem;
+  height: fit-content;
+}
+
+.favorites-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.favorite-item {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}

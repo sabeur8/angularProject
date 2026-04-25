@@ -1,0 +1,69 @@
+<section class="suggestions-page">
+  <div class="search-card">
+    <label for="search">Rechercher par titre ou catégorie</label>
+    <input
+      id="search"
+      type="text"
+      name="search"
+      [(ngModel)]="searchTerm"
+      placeholder="Ex. Technologie, team building..."
+    />
+  </div>
+
+  <div class="content-grid">
+    <div class="suggestions-column">
+      <h2>Liste des suggestions</h2>
+
+      <div class="suggestions-list">
+        @for (suggestion of filteredSuggestions; track trackBySuggestionId($index, suggestion)) {
+          <article class="suggestion-card">
+            <div class="suggestion-card__header">
+              <div>
+                <h3>{{ suggestion.title }}</h3>
+                <p class="category">{{ suggestion.category }}</p>
+              </div>
+              <span class="status" [class.accepted]="suggestion.status === 'acceptee'" [class.pending]="suggestion.status === 'en_attente'" [class.refused]="suggestion.status === 'refusee'">
+                {{ suggestion.status }}
+              </span>
+            </div>
+
+            <p class="description">{{ suggestion.description }}</p>
+
+            <div class="suggestion-card__meta">
+              <span>Date : {{ suggestion.date | date:'dd/MM/yyyy' }}</span>
+              <span>Likes : {{ suggestion.nbLikes }}</span>
+            </div>
+
+            @if (suggestion.status !== 'refusee') {
+              <div class="actions">
+                <button type="button" (click)="likeSuggestion(suggestion)">Like</button>
+                <button type="button" class="secondary" (click)="addToFavorites(suggestion)" [disabled]="isFavorite(suggestion)">
+                  {{ isFavorite(suggestion) ? 'Déjà en favori' : 'Ajouter aux favoris' }}
+                </button>
+              </div>
+            }
+          </article>
+        } @empty {
+          <p class="empty-state">Aucune suggestion ne correspond à votre recherche.</p>
+        }
+      </div>
+    </div>
+
+    <aside class="favorites-column">
+      <h2>Favoris</h2>
+
+      @if (favorites.length > 0) {
+        <div class="favorites-list">
+          @for (favorite of favorites; track trackBySuggestionId($index, favorite)) {
+            <div class="favorite-item">
+              <h3>{{ favorite.title }}</h3>
+              <p>{{ favorite.category }}</p>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="empty-state">Aucune suggestion favorite pour le moment.</p>
+      }
+    </aside>
+  </div>
+</section>

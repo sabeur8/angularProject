@@ -1,0 +1,95 @@
+import { Component } from '@angular/core';
+
+import { Suggestion } from '../../models/suggestion';
+
+@Component({
+  selector: 'app-list-suggestion',
+  templateUrl: './list-suggestion.html',
+  styleUrl: './list-suggestion.css',
+  standalone: false,
+})
+export class ListSuggestionComponent {
+  searchTerm = '';
+
+  suggestions: Suggestion[] = [
+    {
+      id: 1,
+      title: 'Organiser une journée team building',
+      description: "Suggestion pour organiser une journée de team building pour renforcer les liens entre les membres de l'équipe.",
+      category: 'Événements',
+      date: new Date('2025-01-20'),
+      status: 'acceptee',
+      nbLikes: 10,
+    },
+    {
+      id: 2,
+      title: 'Améliorer le système de réservation',
+      description: 'Proposition pour améliorer la gestion des réservations en ligne avec un système de confirmation automatique.',
+      category: 'Technologie',
+      date: new Date('2025-01-15'),
+      status: 'refusee',
+      nbLikes: 0,
+    },
+    {
+      id: 3,
+      title: 'Créer un système de récompenses',
+      description: "Mise en place d'un programme de récompenses pour motiver les employés et reconnaître leurs efforts.",
+      category: 'Ressources Humaines',
+      date: new Date('2025-01-25'),
+      status: 'refusee',
+      nbLikes: 0,
+    },
+    {
+      id: 4,
+      title: "Moderniser l'interface utilisateur",
+      description: "Refonte complète de l'interface utilisateur pour une meilleure expérience utilisateur.",
+      category: 'Technologie',
+      date: new Date('2025-01-30'),
+      status: 'en_attente',
+      nbLikes: 0,
+    },
+  ];
+
+  favorites: Suggestion[] = [];
+
+  get filteredSuggestions(): Suggestion[] {
+    const term = this.searchTerm.trim().toLowerCase();
+
+    if (!term) {
+      return this.suggestions;
+    }
+
+    return this.suggestions.filter((suggestion) =>
+      suggestion.title.toLowerCase().includes(term) ||
+      suggestion.category.toLowerCase().includes(term)
+    );
+  }
+
+  likeSuggestion(suggestion: Suggestion): void {
+    if (suggestion.status === 'refusee') {
+      return;
+    }
+
+    suggestion.nbLikes += 1;
+  }
+
+  addToFavorites(suggestion: Suggestion): void {
+    if (suggestion.status === 'refusee') {
+      return;
+    }
+
+    const alreadyExists = this.favorites.some((favorite) => favorite.id === suggestion.id);
+
+    if (!alreadyExists) {
+      this.favorites.push(suggestion);
+    }
+  }
+
+  isFavorite(suggestion: Suggestion): boolean {
+    return this.favorites.some((favorite) => favorite.id === suggestion.id);
+  }
+
+  trackBySuggestionId(index: number, suggestion: Suggestion): number {
+    return suggestion.id;
+  }
+}
